@@ -21,14 +21,3 @@ M: mysz. Kliknięcie nad linią środkową powoduje jazdę do przodu przez sekun
 ## Testy
 
 `PYTHONPATH=src/robot_interface python3 -m pytest src/robot_interface/test` sprawdza klasyfikację położenia. Test integracyjny: zobacz instructions.txt. Nie uruchamiano Gazebo ani kamery w środowisku przygotowania archiwum.
-
-## Źródła
-
-- https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debs.html
-- https://emanual.robotis.com/docs/en/platform/turtlebot3/simulation/
-- https://docs.opencv.org/4.5.5/d5/dae/tutorial_aruco_detection.html
-- https://github.com/ros-infrastructure/ros-apt-source
-
-## Repozytorium
-
-Uzupełnij dane maintainer w package.xml. Utwórz publiczne repozytorium GitHub, dodaj kod i dokumentację, wykonaj rzeczywiste commity każdego autora. Nie przypisuj autorstwa osobom, które nie wykonały zmian. Instrukcja w instructions.txt.
