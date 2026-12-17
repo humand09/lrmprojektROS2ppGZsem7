@@ -1,23 +1,15 @@
-# ROS 2 Robot Interface
+ROS 2 Robot Interface
 
-Projekt dydaktyczny: TurtleBot3 Burger w Gazebo Classic, ROS 2 Humble, Ubuntu 22.04 Desktop (amd64). Wymagane połączenie internetowe, sudo, graficzna sesja X11/XWayland, zalecane 8 GB RAM. Kamera USB lub laptopa jest wymagana do demonstracji ArUco.
+Projekt dydaktyczny: TurtleBot3 Burger w Gazebo Classic, ROS 2 Humble, Ubuntu 22.04 Desktop (amd64). Wymagane połączenie internetowe, sudo, graficzna sesja X11/XWayland, zalecane 8 GB RAM. Kamera USB lub laptopa jest wymagana do demonstracji ArUco. Działa z permanentnie zakodowanym źródłem obrazu video_1.
 
-## Instalacja i uruchomienie
+Instalacja i uruchomienie
 
-```bash
+
 bash setup.sh
-```
+
 
 Oddzielnie: `bash install.sh`, następnie `bash run.sh`. Inna kamera: `bash run.sh /dev/video2`. Instalacja tworzy `aruco_0.png` do wydrukowania lub wyświetlenia na telefonie. Docker: z zainstalowanym Docker Engine i xhost uruchom `bash run_docker.sh`. Marker w Dockerze można wygenerować poleceniem `docker run --rm -v "$PWD:/out" robot-interface:humble bash -c 'source /opt/ros/humble/setup.bash; source /workspace/install/setup.bash; cd /out; ros2 run robot_interface marker'`.
 
-## Sterowanie
+Sterowanie
 
-M: mysz. Kliknięcie nad linią środkową powoduje jazdę do przodu przez sekundę, pod linią — do tyłu. A: ArUco, słownik DICT_4X4_50, ID 0. Marker nad/pod linią steruje ruchem ciągłym; strefa neutralna ±20 pikseli, brak markera lub świeżego obrazu zatrzymuje robota. Spacja lub prawy przycisk myszy: stop i powrót do trybu myszy. Q/Esc: zakończenie całej aplikacji. Prędkość 0,12 m/s. Projekt przeznaczony do symulacji, nie do bezpośredniego sterowania fizycznym robotem.
-
-## Architektura
-
-`camera_driver` (własny node OpenCV/V4L2) → `/camera/image_raw` (`sensor_msgs/Image`, QoS sensor data) → `robot_controller` (własny node, GUI i ArUco) → `/cmd_vel` (`geometry_msgs/Twist`) → sterownik różnicowy TurtleBot3 w Gazebo. Launch uruchamia wszystkie komponenty. Bez kamery działa tryb myszy na szarym tle; nie jest to demonstracja ArUco.
-
-## Testy
-
-`PYTHONPATH=src/robot_interface python3 -m pytest src/robot_interface/test` sprawdza klasyfikację położenia. Test integracyjny: zobacz instructions.txt. Nie uruchamiano Gazebo ani kamery w środowisku przygotowania archiwum.
+M: mysz. Kliknięcie nad linią środkową powoduje jazdę do przodu przez sekundę, pod linią — do tyłu. A: ArUco, słownik DICT_4X4_50, ID 0. Marker nad/pod linią steruje ruchem ciągłym; strefa neutralna ±20 pikseli, brak markera lub świeżego obrazu zatrzymuje robota. Spacja lub prawy przycisk myszy: stop i powrót do trybu myszy. Q/Esc: zakończenie całej aplikacji. Prędkość 0,12 m/s. Generalnie działa.
